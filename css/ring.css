@@ -1,0 +1,92 @@
+#ring {
+  height: 260svh;
+  background: #e9e9e9;
+  color: #0a0a0a;
+}
+#ring .pinned {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  justify-items: center;
+  cursor: grab;
+  touch-action: pan-y;
+}
+#ring .pinned.is-dragging {
+  cursor: grabbing;
+}
+#ring .pinned.is-dragging .ring-car {
+  pointer-events: none;
+}
+#ring h2 {
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+}
+#ring h2 span {
+  display: block;
+  color: #8d7558;
+  min-height: 1.05em;
+}
+#ring-button {
+  margin-top: 30px;
+  z-index: 3;
+}
+.ring-car {
+  --size: min(12.5vw, 220px);
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 24px);
+  width: var(--size);
+  aspect-ratio: 1;
+  margin: calc(var(--size) / -2);
+  border: 0;
+  padding: 0;
+  background: none;
+  will-change: transform;
+}
+.ring-car .studio {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  transition: transform 0.5s var(--ease);
+}
+.ring-car .cutout {
+  left: -5%;
+  width: 110%;
+  bottom: 16%;
+  max-height: 92%;
+  transition: transform 0.5s var(--ease);
+}
+.ring-car:hover .cutout {
+  transform: scale(1.35) translateY(-5%);
+}
+.ring-car:hover .studio {
+  transform: scale(0.92);
+}
+.ring-car em {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 8px);
+  transform: translateX(-50%);
+  font-style: normal;
+  font-size: 18px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.15s;
+  background: #000;
+  color: #fff;
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+.ring-car:hover em,
+.ring-car:focus-visible em {
+  opacity: 1;
+}
+@media (max-width: 760px) {
+  .ring-car {
+    --size: 88px;
+  }
+  #ring h2 {
+    font-size: 32px;
+  }
+}

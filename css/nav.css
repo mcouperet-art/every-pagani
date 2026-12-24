@@ -1,0 +1,150 @@
+nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition:
+    transform 0.5s var(--ease),
+    color 0.3s,
+    background 0.3s;
+}
+nav.is-tucked {
+  transform: translateY(-102%);
+}
+nav.is-tucked:focus-within {
+  transform: none;
+}
+nav.is-scrolled {
+  background: #000d;
+}
+nav.on-light {
+  color: #000;
+  background: #e9e9e9;
+}
+nav.on-light .button {
+  background: #000;
+  color: #fff;
+}
+nav.is-open {
+  background: #0b0b0d;
+  color: #fff;
+}
+nav.is-open .button {
+  background: #fff;
+  color: #000;
+}
+nav b {
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  margin-right: 28px;
+  white-space: nowrap;
+}
+nav > a:not(.button),
+#menu-button {
+  text-decoration: none;
+  padding: 11px 13px;
+  border-radius: 8px;
+  border: 0;
+  background: none;
+}
+nav > a:not(.button):hover,
+#menu-button:hover,
+#menu-button[aria-expanded='true'] {
+  background: #8884;
+}
+nav > .button {
+  margin-left: auto;
+}
+#mega-menu {
+  position: absolute;
+  inset: 100% 0 auto;
+  background: #0b0b0d;
+  color: #fff;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 2.1fr);
+  gap: 28px;
+  padding-block: 32px 36px;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-14px);
+  transition:
+    opacity 0.25s,
+    transform 0.45s var(--ease),
+    visibility 0.25s;
+}
+#mega-menu.is-on {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+#mega-menu h3 {
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--soft);
+  margin-bottom: 10px;
+}
+#mega-menu button {
+  display: flex;
+  gap: 10px;
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  font-size: 20px;
+  letter-spacing: -0.015em;
+  text-align: left;
+  transition:
+    padding 0.3s var(--ease),
+    color 0.2s;
+}
+#mega-menu button:hover {
+  color: var(--bronze);
+  padding-left: 8px;
+}
+#mega-menu small {
+  color: var(--soft);
+  font-size: 14px;
+  align-self: center;
+}
+#mega-menu .studio {
+  border-radius: 14px;
+  min-height: 260px;
+}
+#mega-menu .cutout {
+  left: 8%;
+  width: 84%;
+  bottom: 11%;
+  max-height: 80%;
+}
+@media (max-width: 900px) {
+  nav > a:not(.button) {
+    display: none;
+  }
+  #mega-menu {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #mega-menu .studio {
+    display: none;
+  }
+  #mega-menu button {
+    font-size: 16px;
+  }
+  #mega-menu small {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  nav {
+    height: 66px;
+  }
+  nav b {
+    margin-right: 6px;
+  }
+  #mega-menu {
+    gap: 12px;
+  }
+}

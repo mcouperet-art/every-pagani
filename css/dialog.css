@@ -1,0 +1,178 @@
+dialog {
+  border: 1px solid var(--line);
+  padding: 0;
+  margin: auto;
+  width: min(1300px, 95vw);
+  max-width: none;
+  max-height: 94svh;
+  border-radius: 20px;
+  overflow: auto;
+  color: var(--ink);
+  background: #0c0c0e;
+}
+dialog::backdrop {
+  background: #000d;
+}
+dialog[open] {
+  animation: fcs 0.7s var(--ease);
+}
+@keyframes fcs {
+  from {
+    opacity: 0;
+    filter: blur(24px);
+    transform: scale(0.96);
+  }
+}
+.dialog-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+}
+.dialog-photos {
+  display: flex;
+  flex-direction: column;
+  background: #000;
+}
+#dialog-studio {
+  flex: 1;
+  min-height: min(62svh, 600px);
+}
+#dialog-studio .cutout {
+  left: 4%;
+  width: 92%;
+  bottom: 11%;
+  max-height: 82%;
+  --drift: -34px;
+}
+.dialog-photos [hidden] {
+  display: none;
+}
+#dialog-photo {
+  flex: 1;
+  height: 0;
+  min-height: min(62svh, 600px);
+}
+.dialog-thumbs {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  flex-wrap: wrap;
+}
+.dialog-thumbs button {
+  padding: 0;
+  border: 0;
+  width: 92px;
+  height: 58px;
+  border-radius: 7px;
+  overflow: hidden;
+  opacity: 0.5;
+  background: none;
+}
+.dialog-thumbs .studio {
+  height: 100%;
+}
+.dialog-thumbs button:hover,
+.dialog-thumbs [aria-current='true'] {
+  opacity: 1;
+}
+.dialog-details {
+  padding: clamp(22px, 2.6vw, 40px);
+  display: flex;
+  flex-direction: column;
+}
+.dialog-details h2 {
+  font-size: clamp(32px, 3vw, 46px);
+  padding-right: 44px;
+}
+.dialog-details .dialog-price {
+  font-size: 26px;
+  margin-top: 10px;
+  letter-spacing: -0.02em;
+}
+.dialog-details dl {
+  margin: 26px 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+}
+.dialog-details dt,
+.dialog-details dd {
+  margin: 0;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+.dialog-details dt {
+  color: var(--soft);
+  padding-right: 24px;
+}
+.price-history {
+  margin-bottom: 22px;
+}
+.price-history h3 {
+  font-weight: 500;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+.price-history p {
+  color: var(--soft);
+}
+.price-history svg {
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: var(--bronze);
+  stroke-width: 2;
+}
+.price-history circle {
+  fill: #fff;
+  stroke: none;
+}
+.price-history ul {
+  list-style: none;
+}
+.price-history li {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  color: var(--soft);
+}
+.price-history li b {
+  font-weight: 500;
+  color: #fff;
+}
+.dialog-details .button {
+  margin-top: 24px;
+}
+.dialog-details small {
+  display: block;
+  font-size: 14px;
+  color: var(--soft);
+  margin-top: 14px;
+}
+.close-button {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 9px;
+  background: #26262b;
+  font-size: 24px;
+  line-height: 1;
+}
+.close-button:hover {
+  background: #fff;
+  color: #000;
+}
+@media (max-width: 820px) {
+  .dialog-grid {
+    grid-template-columns: 1fr;
+  }
+  #dialog-studio,
+  #dialog-photo {
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 16/10;
+    flex: none;
+  }
+}

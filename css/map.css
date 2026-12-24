@@ -1,0 +1,155 @@
+#map {
+  padding: 14svh 0 6svh;
+  overflow: hidden;
+}
+#map header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 40px;
+  align-items: end;
+  justify-content: space-between;
+}
+#map header p {
+  color: var(--soft);
+  max-width: 44ch;
+  font-size: clamp(16px, 1.2vw, 19px);
+}
+.map-wrap {
+  position: relative;
+  height: min(76svh, 56vw);
+  margin-top: 2svh;
+}
+#map-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-mask: linear-gradient(#0000, #000 9%, #000 88%, #0000);
+  mask: linear-gradient(#0000, #000 9%, #000 88%, #0000);
+}
+#map-card {
+  position: absolute;
+  right: max(20px, 2.4vw);
+  top: 50%;
+  width: min(400px, 36vw);
+  transform: translate(30px, -50%);
+  opacity: 0;
+  visibility: hidden;
+  background: #101013ee;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 26px;
+  transition:
+    opacity 0.35s,
+    transform 0.6s var(--ease),
+    visibility 0.35s;
+}
+#map-card.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
+}
+#map-card h3 {
+  font-weight: 400;
+  font-size: clamp(24px, 2.1vw, 34px);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  padding-right: 44px;
+}
+#map-card p {
+  color: var(--soft);
+  margin-top: 4px;
+}
+#map-card ul {
+  list-style: none;
+  margin: 16px 0 20px;
+}
+#map-card li button {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 11px 0;
+  text-align: left;
+  transition: color 0.2s;
+}
+#map-card li button:hover {
+  color: var(--bronze);
+}
+#map-card li b {
+  font-weight: 500;
+  white-space: nowrap;
+}
+#map-card .button {
+  width: 100%;
+}
+#map-countries {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 2svh;
+}
+#map-countries button {
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid #45454c;
+  border-radius: 9px;
+  background: none;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+#map-countries button:hover {
+  border-color: #fff;
+}
+#map-countries [aria-pressed='true'] {
+  background: #fff;
+  color: #000;
+}
+#map-countries small {
+  margin-left: 9px;
+  font-size: 14px;
+  color: var(--bronze);
+  font-variant-numeric: tabular-nums;
+}
+#map-countries [aria-pressed='true'] small {
+  color: #7a5a32;
+}
+@media (max-width: 760px) {
+  .map-wrap {
+    height: 66svh;
+  }
+  #map-card {
+    background: #101013;
+    right: 14px;
+    left: 14px;
+    top: auto;
+    bottom: 8px;
+    width: auto;
+    padding: 18px;
+    transform: translateY(24px);
+  }
+  #map-card.is-on {
+    transform: none;
+  }
+  #map-card ul {
+    margin: 10px 0 14px;
+  }
+  #map-card li button {
+    padding: 8px 0;
+  }
+  #map-countries {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    scrollbar-width: none;
+  }
+  #map-countries button {
+    white-space: nowrap;
+    flex: none;
+  }
+}

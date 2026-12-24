@@ -1,0 +1,195 @@
+:root {
+  color-scheme: dark;
+  --ink: #f3f2ef;
+  --soft: #a5a4a8;
+  --line: #2b2b30;
+  --bronze: #c9a477;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  background: #000;
+}
+body {
+  margin: 0;
+  background: #000;
+  color: var(--ink);
+  font:
+    16px/1.5 'Host Grotesk',
+    Inter,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+h1,
+h2 {
+  font-weight: 400;
+  font-size: clamp(38px, 5.4vw, 96px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+a {
+  color: inherit;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid #7aa2ff;
+  outline-offset: 3px;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  font-weight: 500;
+  text-decoration: none;
+  background: #fff;
+  color: #000;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.button:hover {
+  background: var(--bronze);
+}
+.button.btn-outline {
+  background: none;
+  color: inherit;
+  border-color: #6d6d75;
+}
+.button.btn-outline:hover {
+  background: #fff;
+  color: #000;
+}
+.padded {
+  padding-inline: max(20px, 2.4vw);
+}
+.pinned {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+/* a lit studio with a cut-out car; the light follows the pointer */
+.studio {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(
+    75% 68% at 50% 38%,
+    color-mix(in srgb, var(--tint) 45%, #b4b7bd),
+    var(--tint) 55%,
+    color-mix(in srgb, var(--tint) 25%, #060608) 100%
+  );
+}
+.studio::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--light-x, 50%) var(--light-y, 20%), #fff9, #fff0 38%);
+  mix-blend-mode: soft-light;
+}
+.cutout {
+  position: absolute;
+  object-fit: contain;
+  object-position: 50% 100%;
+  height: auto;
+  max-width: none;
+  transform: translate3d(
+    calc(var(--tilt-x, 0) * var(--drift, -14px)),
+    calc(var(--tilt-y, 0) * -8px),
+    0
+  );
+  transition: transform 0.6s var(--ease);
+}
+/* motion: words rise and settle from bronze; blocks pull into focus */
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.06em 0.04em 0.16em 0;
+  margin: -0.06em -0.04em -0.16em 0;
+}
+.word > span {
+  display: inline-block;
+  transition:
+    transform 1.1s var(--ease) var(--delay),
+    color 1.2s ease calc(var(--delay) + 0.15s);
+}
+.rise-in:not(.is-on) .word > span {
+  transform: translateY(115%);
+  color: var(--bronze);
+}
+.focus-in {
+  transition:
+    filter 1.1s ease,
+    opacity 1.1s ease,
+    transform 1.2s var(--ease);
+}
+.focus-in:not(.is-on) {
+  filter: blur(26px);
+  opacity: 0.15;
+  transform: translateY(26px);
+}
+#cursor-label {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 50;
+  pointer-events: none;
+  background: #fff;
+  color: #000;
+  border-radius: 99px;
+  padding: 9px 18px;
+  font-weight: 500;
+  font-size: 15px;
+  opacity: 0;
+  margin: -20px 0 0 -30px;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+#cursor-label.is-on {
+  opacity: 1;
+}
+@media (hover: none) {
+  #cursor-label {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
