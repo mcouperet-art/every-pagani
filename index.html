@@ -1,180 +1,335 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Every Pagani for sale</title>
-<meta name="description" content="Every Pagani publicly listed for sale around the world, in one place: Zonda, Huayra, Imola and Utopia.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&display=swap">
-<style>
-:root{color-scheme:dark;--ink:#f3f2ef;--soft:#a5a4a8;--line:#2b2b30;--bronze:#c9a477;--ease:cubic-bezier(.16,1,.3,1)}
-*{box-sizing:border-box;min-width:0}html{background:#000}
-body{margin:0;background:#000;color:var(--ink);font:16px/1.5 "Host Grotesk",Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p,ul{margin:0;padding:0}h1,h2{font-weight:400;font-size:clamp(38px,5.4vw,96px);line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
-img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:2px solid #7aa2ff;outline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:9px;border:1px solid transparent;font-weight:500;text-decoration:none;background:#fff;color:#000;transition:background .2s,color .2s}.btn:hover{background:var(--bronze)}
-.btn.o{background:none;color:inherit;border-color:#6d6d75}.btn.o:hover{background:#fff;color:#000}
-.pad{padding-inline:max(20px,2.4vw)}.pin{position:sticky;top:0;height:100svh;overflow:hidden}
-/* a lit studio with a cut-out car; the light follows the pointer */
-.stg{position:relative;overflow:hidden;background:radial-gradient(75% 68% at 50% 38%,color-mix(in srgb,var(--t) 45%,#b4b7bd),var(--t) 55%,color-mix(in srgb,var(--t) 25%,#060608) 100%)}
-.stg::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--lx,50%) var(--ly,20%),#fff9,#fff0 38%);mix-blend-mode:soft-light}
-.cr{position:absolute;object-fit:contain;object-position:50% 100%;height:auto;max-width:none;transform:translate3d(calc(var(--px,0)*var(--k,-14px)),calc(var(--py,0)*-8px),0);transition:transform .6s var(--ease)}
-/* motion: words rise and settle from bronze; blocks pull into focus */
-.wd{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .04em .16em 0;margin:-.06em -.04em -.16em 0}.wd>span{display:inline-block;transition:transform 1.1s var(--ease) var(--d),color 1.2s ease calc(var(--d) + .15s)}
-.rise:not(.on) .wd>span{transform:translateY(115%);color:var(--bronze)}
-.fo{transition:filter 1.1s ease,opacity 1.1s ease,transform 1.2s var(--ease)}.fo:not(.on){filter:blur(26px);opacity:.15;transform:translateY(26px)}
-#cur{position:fixed;left:0;top:0;z-index:50;pointer-events:none;background:#fff;color:#000;border-radius:99px;padding:9px 18px;font-weight:500;font-size:15px;opacity:0;margin:-20px 0 0 -30px;transition:opacity .2s;white-space:nowrap}#cur.on{opacity:1}@media(hover:none){#cur{display:none}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Every Pagani for sale</title>
+    <meta
+      name="description"
+      content="Every Pagani publicly listed for sale around the world, in one place: Zonda, Huayra, Imola and Utopia."
+    />
+    <meta property="og:title" content="Every Pagani for sale" />
+    <meta
+      property="og:description"
+      content="Every Pagani publicly listed for sale around the world, all in one place."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mcouperet-art.github.io/every-pagani/" />
+    <meta
+      property="og:image"
+      content="https://mcouperet-art.github.io/every-pagani/img/hero.webp"
+    />
+    <link rel="canonical" href="https://mcouperet-art.github.io/every-pagani/" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&display=swap"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/nav.css" />
+    <link rel="stylesheet" href="css/opening.css" />
+    <link rel="stylesheet" href="css/prices.css" />
+    <link rel="stylesheet" href="css/models.css" />
+    <link rel="stylesheet" href="css/versions.css" />
+    <link rel="stylesheet" href="css/ring.css" />
+    <link rel="stylesheet" href="css/map.css" />
+    <link rel="stylesheet" href="css/cars.css" />
+    <link rel="stylesheet" href="css/method.css" />
+    <link rel="stylesheet" href="css/closing.css" />
+    <link rel="stylesheet" href="css/dialog.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <nav class="padded" id="nav">
+      <b>Every Pagani</b
+      ><button id="menu-button" aria-expanded="false" aria-controls="mega-menu">Cars</button
+      ><a href="#prices">Prices</a><a href="#models">Models</a><a href="#versions">Versions</a
+      ><a href="#ring">Ring</a><a href="#map">Map</a><a class="button" href="#cars">Browse cars</a>
+      <div id="mega-menu" class="padded"></div>
+    </nav>
 
-<style>
-nav{position:fixed;inset:0 0 auto;z-index:20;height:76px;display:flex;align-items:center;gap:4px;transition:transform .5s var(--ease),color .3s,background .3s}
-nav.up{transform:translateY(-102%)}nav.up:focus-within{transform:none}nav.s{background:#000d}nav.g{color:#000;background:#e9e9e9}nav.g .btn{background:#000;color:#fff}nav.m{background:#0b0b0d;color:#fff}nav.m .btn{background:#fff;color:#000}
-nav b{font-weight:500;font-size:20px;letter-spacing:-.03em;margin-right:28px;white-space:nowrap}nav>a:not(.btn),#mb{text-decoration:none;padding:11px 13px;border-radius:8px;border:0;background:none}nav>a:not(.btn):hover,#mb:hover,#mb[aria-expanded=true]{background:#8884}nav>.btn{margin-left:auto}
-#mega{position:absolute;inset:100% 0 auto;background:#0b0b0d;color:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2.1fr);gap:28px;padding-block:32px 36px;visibility:hidden;opacity:0;transform:translateY(-14px);transition:opacity .25s,transform .45s var(--ease),visibility .25s}
-#mega.on{visibility:visible;opacity:1;transform:none}#mega h3{font-weight:400;font-size:15px;color:var(--soft);margin-bottom:10px}#mega button{display:flex;gap:10px;background:none;border:0;padding:6px 0;font-size:20px;letter-spacing:-.015em;text-align:left;transition:padding .3s var(--ease),color .2s}#mega button:hover{color:var(--bronze);padding-left:8px}#mega small{color:var(--soft);font-size:14px;align-self:center}
-#mega .stg{border-radius:14px;min-height:260px}#mega .cr{left:8%;width:84%;bottom:11%;max-height:80%}
-@media(max-width:900px){nav>a:not(.btn){display:none}#mega{grid-template-columns:repeat(3,minmax(0,1fr))}#mega .stg{display:none}#mega button{font-size:16px}#mega small{display:none}}@media(max-width:560px){nav{height:66px}nav b{margin-right:6px}#mega{gap:12px}}
-</style>
-<nav class="pad" id="nav"><b>Every Pagani</b><button id="mb" aria-expanded="false" aria-controls="mega">Cars</button><a href="#prices">Prices</a><a href="#models">Models</a><a href="#versions">Versions</a><a href="#ring">Ring</a><a href="#map">Map</a><a class="btn" href="#cars">Browse cars</a><div id="mega" class="pad"></div></nav>
+    <section id="top">
+      <div class="pinned" id="opening-stage" data-cursor="Click to rev">
+        <div class="film-panel" id="film-panel">
+          <canvas
+            id="film"
+            role="img"
+            aria-label="A dark blue Pagani Huayra Roadster revealed by moving light while wind streams around it"
+          ></canvas
+          ><canvas id="wind" aria-hidden="true"></canvas>
+        </div>
+        <canvas id="layers" aria-hidden="true"></canvas>
+        <div class="opening-title" id="opening-title">
+          <h1>
+            <span><span>Every Pagani for sale,</span></span
+            ><span><span>all in one place.</span></span>
+          </h1>
+        </div>
+        <div class="caption">
+          <h2>Every dot is a car for sale.</h2>
+          <p>
+            <span class="car-total"></span> cars in <span class="country-total"></span> countries,
+            falling into three families. Point at a dot to meet the car.
+          </p>
+          <a class="button" href="#cars">Browse all of them</a>
+        </div>
+        <div class="caption">
+          <h2>Under the paint, carbon.</h2>
+          <p>
+            Pagani’s first car, the Zonda, was among the earliest road cars with a carbon fibre
+            chassis. The Utopia Roadster uses more than forty composite recipes.
+          </p>
+          <a class="button" href="#versions">See every version</a>
+        </div>
+        <div class="caption">
+          <h2>Twelve cylinders, no hybrid.</h2>
+          <p>
+            The Utopia’s V12 makes 864 hp. Mercedes-AMG builds it for Pagani, and one person
+            assembles each engine by hand.
+          </p>
+          <a class="button" href="#models">Meet the three models</a>
+        </div>
+        <div class="quote" id="quote">
+          <p>Huayra-tata was the Andean god of wind. Pagani gave one car his name.</p>
+        </div>
+        <div id="dot-label"></div>
+        <button id="mute-button">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M3 7.5v5h3.2L10.5 16V4L6.2 7.5z" />
+            <path class="sound-waves" d="M13.2 7.4a3.7 3.7 0 010 5.2M15.4 5.2a6.8 6.8 0 010 9.6" />
+            <path class="sound-cross" d="M13.3 7.8l4.4 4.4M17.7 7.8l-4.4 4.4" />
+          </svg>
+        </button>
+        <div class="opening-controls" id="opening-controls">
+          <button id="engine-button" aria-pressed="false">Hear the Huayra</button
+          ><span id="tip">Move to carry the light. Click to rev.</span
+          ><a href="#prices"
+            >Scroll to explore<i
+              ><svg viewBox="0 0 18 18"><path d="M9 2v13M4 10l5 5 5-5" /></svg></i
+          ></a>
+        </div>
+      </div>
+    </section>
 
-<style>
-#top{height:1146svh}#top .pin{perspective:1600px;background:#000}
-.hp{position:absolute;inset:0;overflow:hidden;background:#020203;will-change:transform;backface-visibility:hidden}
-.hp canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 2.4s ease}.film-on .hp canvas{opacity:1}#wind{mix-blend-mode:screen}
-.film-off .hp{background:#020203 url(c/r1.webp) 50% 42%/72% auto no-repeat}
-#net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#top .pin::before,#top .pin::after{content:"";position:absolute;inset:0 0 auto;height:15%;background:#000;z-index:4;animation:lb 2.8s var(--ease) 1.2s both;pointer-events:none}#top .pin::after{inset:auto 0 0}@keyframes lb{to{height:0}}
-.ttl{position:absolute;z-index:3;left:max(20px,3vw);right:20px;bottom:clamp(96px,13svh,140px);pointer-events:none}.ttl h1{font-size:clamp(42px,7vw,132px);line-height:.98;text-shadow:0 2px 50px #000c}.ttl h1 span{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}.ttl h1 span>span{animation:rise 1.5s var(--ease) 1.6s both}.ttl h1 span+span>span{animation-delay:1.78s}@keyframes rise{from{transform:translateY(110%)}}
-#mu{position:absolute;z-index:6;left:max(20px,3vw);bottom:28px;width:44px;height:44px;border:1px solid #ffffff70;border-radius:8px;background:#0006;display:grid;place-items:center;padding:0;transition:opacity .8s}#mu:hover{background:#fff;color:#000}#mu svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}#mu .x,#mu[aria-pressed=true] .w{display:none}#mu[aria-pressed=true] .x{display:block}html:not(.done) #mu{opacity:0;visibility:hidden}
-.ctl{position:absolute;z-index:5;left:calc(max(20px,3vw) + 56px);right:max(20px,2.4vw);bottom:28px;display:flex;gap:14px 26px;align-items:center;flex-wrap:wrap;animation:fd 1.2s ease 2.8s both}@keyframes fd{from{opacity:0}}
-.ctl [hidden]{display:none}.ctl button{min-height:44px;border:1px solid #ffffff70;border-radius:8px;background:#0006;padding:0 16px}.ctl button:hover{background:#fff;color:#000}.ctl span{color:#d9d9e2;font-size:15px}.ctl a{margin-left:auto;display:flex;align-items:center;gap:16px;text-decoration:none;font-weight:500}.ctl a i{width:44px;height:44px;border:1px solid #fff;border-radius:8px;display:grid;place-items:center}.ctl svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.7}
-.cap{position:absolute;z-index:3;left:0;right:0;top:64%;text-align:center;padding-inline:24px;visibility:hidden}.cap h2{font-size:clamp(32px,3.7vw,66px)}.cap p{color:#c4c4ca;font-size:clamp(16px,1.25vw,20px);margin:16px auto 0;max-width:60ch}.cap .btn{margin-top:26px}
-.say{position:absolute;z-index:3;inset:0;display:grid;place-content:center;text-align:center;padding:24px;pointer-events:none;visibility:hidden}.say p{font-size:clamp(32px,5vw,92px);line-height:1.12;letter-spacing:-.035em;max-width:19ch;text-wrap:balance}
-#dl{position:absolute;z-index:6;left:0;top:0;pointer-events:none;background:#fff;color:#000;border-radius:8px;padding:8px 14px;font-weight:500;opacity:0;transition:opacity .15s;white-space:nowrap}#dl small{display:block;font-weight:400;font-size:14px;color:#444}
-/* the story told in light, before the title */
-html:not(.done) nav{opacity:0;visibility:hidden;transform:translateY(-30px)}nav{transition:transform .9s var(--ease),opacity .9s,color .3s,background .3s}
-html:not(.done) #top .pin{cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}html:not(.done) #top .pin::before,html:not(.done) #top .pin::after{animation:none;height:9%}#top .pin::before,#top .pin::after{display:none}
-html:not(.done) .ttl h1 span>span{animation:none;transform:translateY(112%)}.ttl h1 span>span{animation-delay:.3s}.ttl h1 span+span>span{animation-delay:.48s}html:not(.done) .ctl{animation:none;opacity:0;visibility:hidden!important}.ctl{animation-delay:1.3s}
+    <section id="prices">
+      <div class="pinned">
+        <h2 id="prices-title"></h2>
+        <div class="price-board" id="price-board">
+          <div class="price-ghost"></div>
+          <div class="price-ghost"></div>
+          <div class="price-rows" id="price-rows"></div>
+        </div>
+        <p class="price-note">
+          <select class="currency" aria-label="Currency"></select
+          ><span id="price-note"></span> Pick a row to see the car.
+        </p>
+      </div>
+    </section>
+    <div id="price-preview" aria-hidden="true"><img alt="" /></div>
 
-@media(max-width:520px){.ctl{flex-wrap:nowrap;gap:12px}.ctl a{font-size:0;gap:0}.ctl button{padding:0 14px;white-space:nowrap}}@media(max-width:760px){.ctl span{display:none}#pb button{padding:0 12px;font-size:15px}#pb span{font-size:15px;line-height:1.25}}
-</style>
-<section id="top"><div class="pin" id="tp" data-cur="Click to rev"><div class="hp" id="hp"><canvas id="film" role="img" aria-label="A dark blue Pagani Huayra Roadster revealed by moving light while wind streams around it"></canvas><canvas id="wind" aria-hidden="true"></canvas></div><canvas id="net" aria-hidden="true"></canvas>
-<div class="ttl" id="ttl"><h1><span><span>Every Pagani for sale,</span></span><span><span>all in one place.</span></span></h1></div>
-<div class="cap"><h2>Every dot is a car for sale.</h2><p><span class="n"></span> cars in <span class="nc"></span> countries, falling into three families. Point at a dot to meet the car.</p><a class="btn" href="#cars">Browse all of them</a></div>
-<div class="cap"><h2>Under the paint, carbon.</h2><p>Pagani’s first car, the Zonda, was among the earliest road cars with a carbon fibre chassis. The Utopia Roadster uses more than forty composite recipes.</p><a class="btn" href="#versions">See every version</a></div>
-<div class="cap"><h2>Twelve cylinders, no hybrid.</h2><p>The Utopia’s V12 makes 864 hp. Mercedes-AMG builds it for Pagani, and one person assembles each engine by hand.</p><a class="btn" href="#models">Meet the three models</a></div>
-<div class="say" id="say"><p>Huayra-tata was the Andean god of wind. Pagani gave one car his name.</p></div>
-<div id="dl"></div>
-<button id="mu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5v5h3.2L10.5 16V4L6.2 7.5z"/><path class="w" d="M13.2 7.4a3.7 3.7 0 010 5.2M15.4 5.2a6.8 6.8 0 010 9.6"/><path class="x" d="M13.3 7.8l4.4 4.4M17.7 7.8l-4.4 4.4"/></svg></button>
-<div class="ctl" id="ctl"><button id="snd" aria-pressed="false">Hear the Huayra</button><span id="tip">Move to carry the light. Click to rev.</span><a href="#prices">Scroll to explore<i><svg viewBox="0 0 18 18"><path d="M9 2v13M4 10l5 5 5-5"/></svg></i></a></div>
-</div></section>
+    <section id="models"></section>
 
-<style>
-#prices{height:300svh}#prices .pin{perspective:1500px;display:grid;align-content:center;justify-items:center;padding-top:60px}#prices h2{font-size:clamp(32px,3.6vw,62px);text-align:center;margin-bottom:clamp(14px,2.4svh,30px)}
-.bd{position:relative;width:min(1240px,94vw);transform-style:preserve-3d;will-change:transform}.gh{position:absolute;inset:0;border:1px solid #ffffffa0;border-radius:22px;pointer-events:none}
-.rows{background:#e4e2df;color:#0a0a0a;border-radius:20px;overflow:hidden;padding:10px 0}
-.rows button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:70px minmax(0,250px) minmax(0,190px) 1fr;gap:18px;align-items:center;height:min(48px,4.9svh);padding:0 24px;border-top:1px solid #0000001c}.rows button:first-child{border:0}.rows button:hover{background:#fff}.rows button:focus-visible{outline:2px solid #3d7bff;outline-offset:-2px}
-.rows img{height:min(38px,4.1svh);object-fit:contain}.rows span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rows .c{color:#555}.rows i{font-style:normal;font-weight:500;display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums}.rows i::before{content:"";height:min(20px,2.2svh);width:calc((100% - 80px)*var(--w)*var(--g,1));background:var(--k)}
-.hint .cy{height:44px;border:1px solid #6d6d75;border-radius:9px;background:#111113;color:#fff;padding:0 12px;margin-right:14px}.hint{color:var(--soft);margin-top:20px;font-size:15px;text-align:center;padding-inline:20px}
-#pf{position:fixed;left:0;top:0;z-index:15;width:min(430px,30vw);pointer-events:none;opacity:0;transition:opacity .25s;margin:-14vw 0 0 24px}#pf img{height:auto;filter:drop-shadow(0 22px 30px #0009)}@media(hover:none),(max-width:900px){#pf{display:none}}
-@media(max-width:760px),(max-height:620px){#prices{height:auto;padding:110px 0 70px}#prices .pin{position:static;height:auto;padding:0}.bd{transform:none!important}.gh{display:none}.rows button{grid-template-columns:62px 1fr;height:auto;padding:9px 14px;gap:2px 12px}.rows img{height:40px;grid-row:span 2}.rows .c{display:none}.rows i::before{height:12px}}
-</style>
-<section id="prices"><div class="pin"><h2 id="ph"></h2><div class="bd" id="bd"><div class="gh"></div><div class="gh"></div><div class="rows" id="rows"></div></div><p class="hint"><select class="cy" aria-label="Currency"></select><span id="hint"></span> Pick a row to see the car.</p></div></section>
-<div id="pf" aria-hidden="true"><img alt=""></div>
+    <section id="versions">
+      <header class="padded">
+        <h2>Know what you’re looking at</h2>
+        <div class="slide-nav">
+          <span id="version-count"></span
+          ><button id="version-previous" aria-label="Previous version">
+            <svg viewBox="0 0 18 18"><path d="M15 9H3M8 4L3 9l5 5" /></svg></button
+          ><button id="version-next" aria-label="Next version">
+            <svg viewBox="0 0 18 18"><path d="M3 9h12M10 4l5 5-5 5" /></svg>
+          </button>
+        </div>
+      </header>
+      <div
+        class="slides focus-in"
+        id="version-slides"
+        tabindex="0"
+        aria-label="Pagani versions"
+        data-cursor="Drag"
+      ></div>
+      <div class="thumbs padded" id="version-thumbs"></div>
+    </section>
 
-<style>
-#models{padding:12svh max(12px,1.2vw)}
-.st{position:sticky;top:20px;height:calc(100svh - 40px);border-radius:22px;margin-bottom:14svh;will-change:transform,opacity;transform-origin:50% 0}.st:last-child{margin-bottom:0}
-.st .num{position:absolute;right:3%;top:-2%;font-size:min(68svh,42vw);line-height:1;letter-spacing:-.08em;font-weight:500;color:#fff;opacity:.15;transform:translate3d(calc(var(--px,0)*30px),0,0);transition:transform .7s var(--ease)}
-.st .cr{right:-1%;bottom:6%;width:min(70%,calc(80svh*var(--ar)));--k:-36px}
-.st>div{position:absolute;z-index:2;left:0;top:0;bottom:0;width:min(46%,640px);padding:clamp(24px,3.6vw,72px);padding-top:clamp(84px,11svh,120px);display:flex;flex-direction:column}.st h2{max-width:9ch}.st p{margin-top:auto;font-size:clamp(17px,1.4vw,23px);max-width:30ch;text-shadow:0 1px 16px #0009}.st p span,.say p span{opacity:var(--o,1)}.st .btn{align-self:flex-start;margin-top:26px}
-@media(max-width:900px){.st>div{width:100%}.st .cr{width:118%;right:-9%;bottom:34%}.st .num{font-size:60vw}.st h2{font-size:38px}.st p{max-width:36ch}}
-</style>
-<section id="models"></section>
+    <section id="ring" data-nav="light">
+      <div class="pinned" id="ring-stage" data-cursor="Spin me">
+        <h2>Find your<span id="ring-name">Huayra</span></h2>
+        <button class="button" id="ring-button">Show me these cars</button>
+      </div>
+    </section>
 
-<style>
-#versions{padding:120px 0 11svh;overflow:hidden}#versions header{display:flex;flex-wrap:wrap;gap:20px;align-items:end;justify-content:space-between;margin-bottom:26px}#versions h2{font-size:clamp(34px,4.2vw,76px)}
-.ar{display:flex;gap:8px;align-items:center}.ar span{margin-right:14px;color:var(--soft);font-variant-numeric:tabular-nums}.ar button{width:52px;height:52px;border-radius:9px;border:1px solid #6d6d75;background:none;display:grid;place-items:center}.ar button:hover{background:#fff;color:#000}.ar svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.7}
-.sl{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:max(7vw,calc(50vw - 62svh));cursor:grab}.sl::-webkit-scrollbar{display:none}.sl.dr{cursor:grabbing;scroll-snap-type:none;user-select:none}.sl img{-webkit-user-drag:none}
-.sl article{container-type:inline-size;flex:0 0 min(86vw,124svh);height:62svh;scroll-snap-align:center;border-radius:18px}
-.bn{position:absolute;left:0;right:0;top:5%;text-align:center;font-weight:500;white-space:nowrap;font-size:min(calc(168cqw/var(--n)),27svh);line-height:1;letter-spacing:-.055em;transform:translate3d(calc(var(--px,0)*20px + var(--s,0px)),0,0)}
-.sl .cr{left:50%;bottom:14%;width:min(82%,calc(44svh*var(--ar)));margin-left:calc(min(82%,calc(44svh*var(--ar)))/-2);--k:-28px}
-.sl article::before{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(0deg,#000e,#0000);z-index:1}
-.sl .t{position:absolute;z-index:3;inset:auto 0 0;padding:clamp(18px,2.2vw,36px);display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}.sl .t>p{flex:1 1 260px;max-width:46ch;font-size:clamp(16px,1.2vw,19px)}
-.sp{display:flex;gap:clamp(18px,2.6vw,48px);align-items:end;flex-wrap:wrap}.sp div{font-size:15px;color:#ddd}.sp strong{display:block;font-weight:400;font-size:clamp(28px,2.6vw,46px);letter-spacing:-.04em;line-height:1.05;color:#fff;font-variant-numeric:tabular-nums}
-.th{display:flex;align-items:flex-start;gap:8px;overflow-x:auto;margin-top:18px;padding-block:4px 8px;scrollbar-width:none}.th button{flex:0 0 132px;padding:0;border:0;background:none;text-align:left;font-size:14px;line-height:1.25;color:var(--soft)}.th .stg,.pt .stg{display:block}.th .stg{height:74px;border-radius:8px;margin-bottom:7px;opacity:.5;transition:opacity .25s}.th .cr,.pt .cr{left:5%;width:90%;bottom:8%;max-height:86%}.th button:hover .stg,.th [aria-current=true] .stg{opacity:1}.th [aria-current=true]{color:#fff}.th [aria-current=true] .stg{box-shadow:0 0 0 2px #000,0 0 0 4px #fff}
-@media(max-width:760px){.sl article{height:72svh}.sl .cr{width:112%;margin-left:-56%;bottom:40%}}
-</style>
-<section id="versions"><header class="pad"><h2>Know what you’re looking at</h2><div class="ar"><span id="ct"></span><button id="pv" aria-label="Previous version"><svg viewBox="0 0 18 18"><path d="M15 9H3M8 4L3 9l5 5"/></svg></button><button id="nx" aria-label="Next version"><svg viewBox="0 0 18 18"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button></div></header><div class="sl fo" id="sl" tabindex="0" aria-label="Pagani versions" data-cur="Drag"></div><div class="th pad" id="th"></div></section>
+    <section id="map">
+      <header class="padded">
+        <h2>Where they’re waiting</h2>
+        <p id="map-summary"></p>
+      </header>
+      <div class="map-wrap">
+        <canvas
+          id="map-canvas"
+          role="img"
+          aria-label="World map with a light for each country that has a Pagani for sale. The same countries are listed as buttons below."
+        ></canvas>
+        <div id="map-card" aria-live="polite"></div>
+      </div>
+      <div class="padded" id="map-countries"></div>
+    </section>
 
-<style>
-#ring{height:260svh;background:#e9e9e9;color:#0a0a0a}#ring .pin{display:grid;place-content:center;text-align:center;justify-items:center;cursor:grab;touch-action:pan-y}#ring .pin.dr{cursor:grabbing}#ring .pin.dr .r{pointer-events:none}
-#ring h2{position:relative;z-index:3;pointer-events:none}#ring h2 span{display:block;color:#8d7558;min-height:1.05em}#rb{margin-top:30px;z-index:3}
-.r{--z:min(12.5vw,220px);position:absolute;left:50%;top:calc(50% + 24px);width:var(--z);aspect-ratio:1;margin:calc(var(--z)/-2);border:0;padding:0;background:none;will-change:transform}.r .stg{position:absolute;inset:0;border-radius:16px;transition:transform .5s var(--ease)}.r .cr{left:-5%;width:110%;bottom:16%;max-height:92%;transition:transform .5s var(--ease)}.r:hover .cr{transform:scale(1.35) translateY(-5%)}.r:hover .stg{transform:scale(.92)}
-.r em{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);font-style:normal;font-size:18px;white-space:nowrap;opacity:0;transition:opacity .15s;background:#000;color:#fff;padding:3px 10px;border-radius:6px}.r:hover em,.r:focus-visible em{opacity:1}
-@media(max-width:760px){.r{--z:88px}#ring h2{font-size:32px}}
-</style>
-<section id="ring" data-nav="g"><div class="pin" id="rp" data-cur="Spin me"><h2>Find your<span id="rw">Huayra</span></h2><button class="btn" id="rb">Show me these cars</button></div></section>
+    <section id="cars" class="padded">
+      <h2>Browse the cars</h2>
+      <div class="toolbar">
+        <input
+          id="search"
+          type="search"
+          placeholder="Search Tempesta, 760, Miller…"
+          aria-label="Search cars"
+        /><select id="country" aria-label="Country"></select
+        ><select id="sort" aria-label="Sort">
+          <option value="price-down">Highest price</option>
+          <option value="price-up">Lowest price</option>
+          <option value="year-down">Newest</option>
+          <option value="year-up">Oldest</option>
+          <option value="miles-up">Lowest mileage</option>
+          <option value="miles-down">Highest mileage</option></select
+        ><select class="currency" aria-label="Currency"></select>
+      </div>
+      <div class="filters" id="filters"></div>
+      <p class="cars-note">
+        Unless marked “This exact car”, the pictures show an example of the same version. Open a car
+        for the link to the seller’s own photos.
+      </p>
+      <ul class="car-grid" id="car-grid"></ul>
+      <button class="button btn-outline" id="show-more"></button>
+    </section>
 
-<style>
-#map{padding:14svh 0 6svh;overflow:hidden}#map header{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:end;justify-content:space-between}#map header p{color:var(--soft);max-width:44ch;font-size:clamp(16px,1.2vw,19px)}
-.mw{position:relative;height:min(76svh,56vw);margin-top:2svh}#mc{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(#0000,#000 9%,#000 88%,#0000);mask:linear-gradient(#0000,#000 9%,#000 88%,#0000)}
-#mi{position:absolute;right:max(20px,2.4vw);top:50%;width:min(400px,36vw);transform:translate(30px,-50%);opacity:0;visibility:hidden;background:#101013ee;border:1px solid var(--line);border-radius:18px;padding:26px;transition:opacity .35s,transform .6s var(--ease),visibility .35s}#mi.on{opacity:1;visibility:visible;transform:translate(0,-50%)}
-#mi h3{font-weight:400;font-size:clamp(24px,2.1vw,34px);letter-spacing:-.03em;line-height:1.1;padding-right:44px}#mi p{color:var(--soft);margin-top:4px}#mi ul{list-style:none;margin:16px 0 20px}#mi li button{display:flex;justify-content:space-between;gap:16px;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:11px 0;text-align:left;transition:color .2s}#mi li button:hover{color:var(--bronze)}#mi li b{font-weight:500;white-space:nowrap}#mi .btn{width:100%}
-#ml{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:2svh}#ml button{min-height:44px;padding:0 15px;border:1px solid #45454c;border-radius:9px;background:none;transition:background .2s,color .2s}#ml button:hover{border-color:#fff}#ml [aria-pressed=true]{background:#fff;color:#000}#ml small{margin-left:9px;font-size:14px;color:var(--bronze);font-variant-numeric:tabular-nums}#ml [aria-pressed=true] small{color:#7a5a32}
-@media(max-width:760px){.mw{height:66svh}#mi{background:#101013;right:14px;left:14px;top:auto;bottom:8px;width:auto;padding:18px;transform:translateY(24px)}#mi.on{transform:none}#mi ul{margin:10px 0 14px}#mi li button{padding:8px 0}#ml{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}#ml button{white-space:nowrap;flex:none}}
-</style>
-<section id="map"><header class="pad"><h2>Where they’re waiting</h2><p id="mp"></p></header><div class="mw"><canvas id="mc" role="img" aria-label="World map with a light for each country that has a Pagani for sale. The same countries are listed as buttons below."></canvas><div id="mi" aria-live="polite"></div></div><div class="pad" id="ml"></div></section>
+    <section id="sold" class="padded">
+      <h2>What buyers actually paid</h2>
+      <div class="sold-list focus-in" id="sold-list"></div>
+    </section>
+    <section id="method" class="padded">
+      <h2>Listed is not the same as available</h2>
+      <div class="focus-in">
+        <p>
+          These are the cars found on
+          <a href="https://luxurypulse.com/en/cars-for-sale/pagani/" target="_blank" rel="noopener"
+            >LuxuryPulse</a
+          >,
+          <a href="https://www.classicdriver.com/en/cars/pagani" target="_blank" rel="noopener"
+            >Classic Driver</a
+          >,
+          <a
+            href="https://www.dupontregistry.com/autos/results/Pagani"
+            target="_blank"
+            rel="noopener"
+            >duPont Registry</a
+          >,
+          <a href="https://www.mecum.com/lots/1183240" target="_blank" rel="noopener">Mecum</a> and
+          <a
+            href="https://www.lotusmiami.com/2024/Pagani/Utopia/ZA9U11UC7RSF76042/"
+            target="_blank"
+            rel="noopener"
+            >Prestige Imports</a
+          >
+          as of <span class="checked-date"></span>. Many Paganis sell privately and never get
+          advertised.
+        </p>
+        <p>
+          Dealers can leave adverts up after a car sells, so call the seller before getting
+          attached. Every link was last checked against its listing site on
+          <span class="checked-date"></span>. Prices are recorded from 23 December 2026 onwards.
+        </p>
+        <p>
+          Clear repeats of the same car are merged, but a few doubles may remain. The Utopia listed
+          at AED 15,999,000 is converted at the dirham’s fixed rate of 3.6725. Power and build
+          numbers are from
+          <a href="https://en.wikipedia.org/wiki/Pagani_Huayra" target="_blank" rel="noopener"
+            >Wikipedia</a
+          >,
+          <a href="https://www.pagani.com/utopia-roadster/" target="_blank" rel="noopener"
+            >Pagani</a
+          >
+          and
+          <a
+            href="https://www.supercars.net/blog/all-brands/pagani/pagani-current-models/"
+            target="_blank"
+            rel="noopener"
+            >Supercars.net</a
+          >; planned totals for the Utopia.
+        </p>
 
-<style>
-#cars{padding-block:150px 12svh}.tl{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-top:40px}.tl input,.tl select{height:54px;border:1px solid #6d6d75;border-radius:9px;background:#111113;padding:0 16px;width:100%}
-.ch{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 26px;align-items:center}.ch button{min-height:46px;padding:0 17px;border-radius:9px;border:1px solid #45454c;background:none}.ch button:hover{border-color:#fff}.ch [aria-pressed=true]{background:#fff;color:#000;border-color:#fff}.ch span{margin-left:auto;color:var(--soft)}
-.ex{margin-bottom:24px;color:var(--soft);max-width:75ch}.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:36px 16px;list-style:none}.gr li{position:relative}
-.gr.an li{filter:blur(20px);opacity:0;transform:translateY(40px)}.gr.an li.on{filter:none;opacity:1;transform:none;transition:filter .9s ease var(--d),opacity .8s ease var(--d),transform 1s var(--ease) var(--d)}
-.o1{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%}.o1:focus-visible{outline:2px solid #7aa2ff;outline-offset:4px;border-radius:14px}.gr figure{margin:0;aspect-ratio:16/10;border-radius:14px}.gr .cr{left:5%;width:90%;bottom:10%;max-height:82%}.o1:hover .cr{transform:translate3d(calc(var(--px,0)*-18px),-2%,0) scale(1.08)}
-.gr h3{font-weight:500;font-size:21px;letter-spacing:-.02em;line-height:1.25;margin-top:14px;display:flex;justify-content:space-between;gap:12px}.gr h3 b{font-weight:500;white-space:nowrap}.gr p{color:var(--soft);margin-top:3px}
-.sv{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:9px;background:#0007;display:grid;place-items:center}.sv:hover{background:#000}.sv svg{width:20px;fill:none;stroke:#fff;stroke-width:1.7}.sv[aria-pressed=true]{background:#fff}.sv[aria-pressed=true] svg{fill:#000;stroke:#000}
-#mo{margin-top:48px}.em{grid-column:1/-1;padding:50px 0;font-size:20px}
-.nw{position:absolute;z-index:3;left:12px;top:12px;background:#fff;color:#000;border-radius:7px;padding:4px 11px;font-weight:500;font-size:15px}
-@media(max-width:760px){.tl{grid-template-columns:1fr 1fr}.tl input,.tl .cy{grid-column:1/-1}}
-</style>
-<section id="cars" class="pad"><h2>Browse the cars</h2>
-<div class="tl"><input id="q" type="search" placeholder="Search Tempesta, 760, Miller…" aria-label="Search cars"><select id="country" aria-label="Country"></select><select id="sort" aria-label="Sort"><option value="p-">Highest price</option><option value="p+">Lowest price</option><option value="y-">Newest</option><option value="y+">Oldest</option><option value="m+">Lowest mileage</option><option value="m-">Highest mileage</option></select><select class="cy" aria-label="Currency"></select></div>
-<div class="ch" id="ch"></div><p class="ex">Unless marked “This exact car”, the pictures show an example of the same version. Open a car for the link to the seller’s own photos.</p><ul class="gr" id="gr"></ul><button class="btn o" id="mo"></button></section>
+        <details>
+          <summary>Photo and sound credits</summary>
+          <ul id="credits"></ul>
+        </details>
+      </div>
+    </section>
 
-<style>
-#sold{padding-block:14svh}.sa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px;margin-top:64px}.sa div{border-top:1px solid #fff5;padding-top:20px}.sa strong{display:block;font-weight:400;font-size:clamp(46px,6.8vw,120px);letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}.sa a{display:inline-block;margin-top:14px;font-size:19px;text-underline-offset:4px}.sa p{color:var(--soft)}
-#method{padding-block:12svh;display:grid;grid-template-columns:1fr 1.2fr;gap:40px 70px}#method h2{font-size:clamp(34px,4.2vw,76px)}#method p+p{margin-top:16px}#method p{max-width:64ch;font-size:18px;color:#d3d2d5}#method a{text-underline-offset:3px}details{margin-top:26px;border-block:1px solid var(--line)}summary{padding:15px 0;cursor:pointer;font-weight:500}details ul{list-style:none;padding-bottom:16px;columns:2 280px;gap:30px;font-size:14px;color:var(--soft)}details li{padding:4px 0;break-inside:avoid}
-@media(max-width:760px){.sa,#method{grid-template-columns:1fr}}
-</style>
-<section id="sold" class="pad"><h2>What buyers actually paid</h2><div class="sa fo" id="sa"></div></section>
-<section id="method" class="pad"><h2>Listed is not the same as available</h2><div class="fo">
-<p>These are the cars found on <a href="https://luxurypulse.com/en/cars-for-sale/pagani/" target="_blank" rel="noopener">LuxuryPulse</a>, <a href="https://www.classicdriver.com/en/cars/pagani" target="_blank" rel="noopener">Classic Driver</a>, <a href="https://www.dupontregistry.com/autos/results/Pagani" target="_blank" rel="noopener">duPont Registry</a>, <a href="https://www.mecum.com/lots/1183240" target="_blank" rel="noopener">Mecum</a> and <a href="https://www.lotusmiami.com/2024/Pagani/Utopia/ZA9U11UC7RSF76042/" target="_blank" rel="noopener">Prestige Imports</a> as of <span class="chk"></span>. Many Paganis sell privately and never get advertised.</p>
-<p>Dealers can leave adverts up after a car sells, so call the seller before getting attached. Every link was last checked against its listing site on <span class="chk"></span>. Prices are recorded from 23 December 2026 onwards.</p>
-<p>Clear repeats of the same car are merged, but a few doubles may remain. The Utopia listed at AED 15,999,000 is converted at the dirham’s fixed rate of 3.6725. Power and build numbers are from <a href="https://en.wikipedia.org/wiki/Pagani_Huayra" target="_blank" rel="noopener">Wikipedia</a>, <a href="https://www.pagani.com/utopia-roadster/" target="_blank" rel="noopener">Pagani</a> and <a href="https://www.supercars.net/blog/all-brands/pagani/pagani-current-models/" target="_blank" rel="noopener">Supercars.net</a>; planned totals for the Utopia.</p>
+    <section id="end" class="padded studio">
+      <div>
+        <h2>One of them stayed with you.</h2>
+        <p>
+          Bookmark it, and it will be waiting in your saved list the next time you open this page in
+          this browser.
+        </p>
+        <button class="button" id="saved-button">See my saved cars</button>
+      </div>
+      <div class="tail-car" aria-hidden="true" style="max-width: none">
+        <img class="cutout" src="c/r2.webp" alt="" loading="lazy" /><b
+          style="left: 46.2%; top: 38%"
+        ></b
+        ><b style="left: 52.6%; top: 38%"></b><b style="left: 47%; top: 50%"></b
+        ><b style="left: 94%; top: 31%; width: 5%"></b
+        ><b style="left: 95.6%; top: 37%; width: 5%"></b>
+      </div>
+    </section>
+    <footer class="padded">
+      <div class="footer-columns">
+        <div>
+          <h3>Cars</h3>
+          <button data-family="Zonda">Zonda</button><button data-family="Huayra">Huayra</button
+          ><button data-family="Utopia">Utopia</button>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <a href="#prices">Prices</a><a href="#versions">Versions</a><a href="#ring">Ring</a
+          ><a href="#map">Map</a><a href="#cars">All cars</a>
+        </div>
+        <div>
+          <h3>Sources</h3>
+          <a href="https://luxurypulse.com/en/cars-for-sale/pagani/" target="_blank" rel="noopener"
+            >LuxuryPulse</a
+          ><a href="https://www.classicdriver.com/en/cars/pagani" target="_blank" rel="noopener"
+            >Classic Driver</a
+          ><a
+            href="https://www.dupontregistry.com/autos/results/Pagani"
+            target="_blank"
+            rel="noopener"
+            >duPont Registry</a
+          >
+        </div>
+        <div>
+          <h3>About</h3>
+          <a href="#method">How the list was made</a
+          ><button id="replay-opening">Watch the opening again</button>
+        </div>
+      </div>
+      <h2 id="footer-title">Every Pagani for sale, all in one place.</h2>
+      <small>Independent project. Not affiliated with Pagani Automobili or any seller.</small>
+    </footer>
 
-<details><summary>Photo and sound credits</summary><ul id="cr"></ul></details></div></section>
-
-<style>
-#end{min-height:100svh;display:flex;align-items:center;background:radial-gradient(60% 60% at 66% 56%,#541812,#1a0807 60%,#000)}#end::after{opacity:.5}#end>div{position:relative;z-index:3;max-width:36ch}#end p{font-size:clamp(17px,1.35vw,22px);margin:22px 0 32px}
-#end .go{position:absolute;right:-1%;bottom:8%;width:min(64%,calc(76svh*2.1));aspect-ratio:2.1;z-index:1}#end .cr{inset:0;width:100%;--k:-40px}
-.go b{position:absolute;width:9%;aspect-ratio:1;margin:-4.5% 0 0 -4.5%;border-radius:50%;background:radial-gradient(circle,#ff6a4cee,#ff20107a 30%,#f000 70%);mix-blend-mode:screen;animation:br 5.2s ease-in-out infinite;transform:translate3d(calc(var(--px,0)*-40px),calc(var(--py,0)*-8px),0)}@keyframes br{0%,100%{opacity:.2}45%,60%{opacity:1}}
-footer{padding-block:12svh 34px}.fc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px}.fc h3{font-weight:400;font-size:15px;color:var(--soft);margin-bottom:12px}.fc a,.fc button{display:block;background:none;border:0;padding:5px 0;text-decoration:none;text-align:left}.fc a:hover,.fc button:hover{color:var(--bronze)}
-footer h2{font-size:clamp(44px,9vw,176px);line-height:1;letter-spacing:-.05em;margin:13svh 0 9svh}footer h2 b{font-weight:inherit;display:inline-block;transition:transform .5s var(--ease),color .5s}footer small{color:var(--soft);font-size:14px}
-@media(max-width:760px){#end{align-items:flex-start;padding-top:100px}#end .go{width:108%;right:-6%}.fc{grid-template-columns:1fr 1fr}}
-</style>
-<section id="end" class="pad stg"><div><h2>One of them stayed with you.</h2><p>Bookmark it, and it will be waiting in your saved list the next time you open this page in this browser.</p><button class="btn" id="sb">See my saved cars</button></div><div class="go" aria-hidden="true" style="max-width:none"><img class="cr" src="c/r2.webp" alt="" loading="lazy"><b style="left:46.2%;top:38%"></b><b style="left:52.6%;top:38%"></b><b style="left:47%;top:50%"></b><b style="left:94%;top:31%;width:5%"></b><b style="left:95.6%;top:37%;width:5%"></b></div></section>
-<footer class="pad"><div class="fc"><div><h3>Cars</h3><button data-f="Zonda">Zonda</button><button data-f="Huayra">Huayra</button><button data-f="Utopia">Utopia</button></div><div><h3>Explore</h3><a href="#prices">Prices</a><a href="#versions">Versions</a><a href="#ring">Ring</a><a href="#map">Map</a><a href="#cars">All cars</a></div><div><h3>Sources</h3><a href="https://luxurypulse.com/en/cars-for-sale/pagani/" target="_blank" rel="noopener">LuxuryPulse</a><a href="https://www.classicdriver.com/en/cars/pagani" target="_blank" rel="noopener">Classic Driver</a><a href="https://www.dupontregistry.com/autos/results/Pagani" target="_blank" rel="noopener">duPont Registry</a></div><div><h3>About</h3><a href="#method">How the list was made</a><button id="again">Watch the opening again</button></div></div><h2 id="fh">Every Pagani for sale, all in one place.</h2><small>Independent project. Not affiliated with Pagani Automobili or any seller.</small></footer>
-
-<style>
-dialog{border:1px solid var(--line);padding:0;margin:auto;width:min(1300px,95vw);max-width:none;max-height:94svh;border-radius:20px;overflow:auto;color:var(--ink);background:#0c0c0e}dialog::backdrop{background:#000d}dialog[open]{animation:fcs .7s var(--ease)}@keyframes fcs{from{opacity:0;filter:blur(24px);transform:scale(.96)}}
-.dg{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr)}.ph{display:flex;flex-direction:column;background:#000}#ds{flex:1;min-height:min(62svh,600px)}#ds .cr{left:4%;width:92%;bottom:11%;max-height:82%;--k:-34px}.ph [hidden]{display:none}#di{flex:1;height:0;min-height:min(62svh,600px)}
-.pt{display:flex;gap:8px;padding:10px;flex-wrap:wrap}.pt button{padding:0;border:0;width:92px;height:58px;border-radius:7px;overflow:hidden;opacity:.5;background:none}.pt .stg{height:100%}.pt button:hover,.pt [aria-current=true]{opacity:1}
-.di{padding:clamp(22px,2.6vw,40px);display:flex;flex-direction:column}.di h2{font-size:clamp(32px,3vw,46px);padding-right:44px}.di .pr{font-size:26px;margin-top:10px;letter-spacing:-.02em}.di dl{margin:26px 0;display:grid;grid-template-columns:auto 1fr}.di dt,.di dd{margin:0;padding:11px 0;border-top:1px solid var(--line)}.di dt{color:var(--soft);padding-right:24px}.hs{margin-bottom:22px}.hs h3{font-weight:500;font-size:16px;margin-bottom:6px}.hs p{color:var(--soft)}.hs svg{width:100%;height:auto;fill:none;stroke:var(--bronze);stroke-width:2}.hs circle{fill:#fff;stroke:none}.hs ul{list-style:none}.hs li{display:flex;justify-content:space-between;padding:5px 0;color:var(--soft)}.hs li b{font-weight:500;color:#fff}.di .btn{margin-top:24px}.di small{display:block;font-size:14px;color:var(--soft);margin-top:14px}
-.x{position:absolute;top:14px;right:14px;z-index:2;width:46px;height:46px;border:0;border-radius:9px;background:#26262b;font-size:24px;line-height:1}.x:hover{background:#fff;color:#000}
-@media(max-width:820px){.dg{grid-template-columns:1fr}#ds,#di{min-height:0;height:auto;aspect-ratio:16/10;flex:none}}
-</style>
-<dialog id="dlg" aria-labelledby="dt"><button class="x" id="dx" aria-label="Close">×</button><div class="dg"><div class="ph"><div class="stg" id="ds"><img class="cr" id="dc" alt=""></div><img id="di" alt="" hidden><div class="pt" id="dp"></div></div><div class="di" id="dd"></div></div></dialog>
-
-<script src="listings.js"></script><script src="data.js"></script><script src="map-dots.js"></script><script src="map.js"></script><script src="film-art.js"></script><script src="engine.js"></script><script src="film.js"></script><script src="app.js"></script>
-</body></html>
+    <dialog id="car-dialog" aria-labelledby="dialog-title">
+      <button class="close-button" id="dialog-close" aria-label="Close">×</button>
+      <div class="dialog-grid">
+        <div class="dialog-photos">
+          <div class="studio" id="dialog-studio">
+            <img class="cutout" id="dialog-cutout" alt="" />
+          </div>
+          <img id="dialog-photo" alt="" hidden />
+          <div class="dialog-thumbs" id="dialog-thumbs"></div>
+        </div>
+        <div class="dialog-details" id="dialog-details"></div>
+      </div>
+    </dialog>
+  </body>
+</html>
