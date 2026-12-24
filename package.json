@@ -2,6 +2,7 @@
   "name": "every-pagani",
   "version": "2.0.0",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "description": "Every Pagani publicly listed for sale around the world, in one place.",
   "type": "module",
   "scripts": {

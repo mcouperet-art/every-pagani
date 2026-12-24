@@ -58,3 +58,11 @@ Photos are from Wikimedia Commons, and the engine sound is by TvdL Films. The li
 bottom of the site and in `js/data/photos.js`.
 
 Independent project. Not affiliated with Pagani Automobili or any seller.
+
+## Copyright
+
+© 2026 mcouperet-art. All rights reserved.
+
+You are welcome to look at this code. You may not copy, reuse, republish or sell it, or any part of it, without
+written permission. See [LICENSE](LICENSE). The photos and the engine sound are not covered by this: they belong
+to their authors and keep their own licences.

@@ -1,0 +1,19 @@
+Copyright (c) 2026 mcouperet-art. All rights reserved.
+
+This covers the source code, written text and page design of "Every Pagani for
+sale" (the "Work").
+
+No licence is granted. Without prior written permission from the copyright
+holder, you may not copy, modify, publish, distribute, sell or reuse the Work,
+in whole or in part. Viewing the Work, and any use that the law or the GitHub
+Terms of Service allow, remain possible.
+
+Not covered by this notice:
+
+- Photos in img/, c/ and assets/film/, including cut-out versions. They come
+  from Wikimedia Commons and keep their own licences (CC BY-SA or CC0). Authors
+  and licences are listed in js/data/photos.js and at the bottom of the site.
+- Engine recordings in assets/sound/, by TvdL Films, under CC BY 3.0.
+- Map data derived from Natural Earth, which is in the public domain.
+- Facts about cars and prices, which come from the linked sellers and sites.
+- Pagani names and trademarks, which belong to their owners.
